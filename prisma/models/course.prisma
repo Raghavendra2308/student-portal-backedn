@@ -1,0 +1,11 @@
+model Course {
+  id          Int              @id @default(autoincrement())
+  courseName  String
+  description String           @db.Text
+  noOfDays    Int
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  schedules   CourseSchedule[]
+  students    StudentCourse[]
+}

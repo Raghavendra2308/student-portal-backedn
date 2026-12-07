@@ -1,0 +1,11 @@
+model CourseSchedule {
+  id        Int      @id @default(autoincrement())
+  courseId  Int
+  date      DateTime @db.Date
+  startTime String
+  endTime   String?
+
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@index([courseId, date])
+}

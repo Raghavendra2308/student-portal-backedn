@@ -1,0 +1,20 @@
+enum Role {
+  STUDENT
+  ADMIN
+}
+
+model User {
+  id        Int             @id @default(autoincrement())
+  firstName String
+  lastName  String
+  email     String          @unique
+  username  String          @unique
+  password  String
+  role      Role            @default(STUDENT)
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+
+  courses   StudentCourse[]
+
+  @@index([username, email])
+}
